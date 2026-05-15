@@ -213,6 +213,7 @@
             document.getElementById('editName').value = name;
             document.getElementById('editForm').action = `/categories/update/${id}`;
         }
+        
         /* ─── Delete modal ─── */
         function openDeleteModal(id) {
             openModal('deleteModal');

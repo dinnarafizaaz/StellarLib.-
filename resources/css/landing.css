@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@tailwind utilities;
+
+@theme {
+  /* V. Warna */
+  --color-emas: #d8bd76;
+  --color-silver: #d1d5db;
+
+  /* V. Animasi */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-twinkle: twinkle 5s ease-in-out infinite;
+  --animate-pulse-slow: pulse-slow 4s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0.5;
+    }
+    50% {
+      opacity: 0.1;
+    }
+  }
+
+  @keyframes pulse-slow {
+    0%,
+    100% {
+      opacity: 0.2;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+}
+
+@layer components {
+  /* Efek bg bintang */
+  .silver-stars {
+    background-image:
+      radial-gradient(2px 2px at 30px 30px, #ffffff, rgba(0, 0, 0, 0)),
+      radial-gradient(1.5px 1.5px at 150px 40px, #d1d5db, rgba(0, 0, 0, 0)),
+      radial-gradient(3px 3px at 250px 250px, #ffffff, rgba(0, 0, 0, 0));
+    background-size: 300px 300px;
+    @apply fixed inset-0 w-full h-full pointer-events-none -z-10 opacity-40;
+    animation: twinkle 8s infinite;
+  }
+
+  /* Semacam span (bubble teks di header) */
+  .badge-stellar {
+    @apply bg-white/5 border border-white/20 backdrop-blur-sm text-[10px] uppercase tracking-[0.2em] px-4 py-2 text-emas rounded-full mb-6 inline-block;
+  }
+
+  /* All btn */
+  /* btn header */
+  .btn-stellar {
+    background: linear-gradient(
+      135deg,
+      #e2e8f0 0%,
+      #ffffff 25%,
+      #cbd5e1 50%,
+      #ffffff 75%,
+      #e2e8f0 100%
+    );
+    background-size: 700% 700%;
+    @apply flex items-center justify-center border border-white/20 px-6 py-4 gap-6 rounded-full transition-all duration-700 text-slate-900 font-bold relative overflow-hidden;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+  }
+  .btn-stellar:hover {
+    background-position: 100% 100%;
+    @apply scale-105 border-white/50;
+    box-shadow:
+      0 0 25px rgba(255, 255, 255, 0.6),
+      0 0 50px rgba(148, 163, 184, 0.3);
+  }
+  /* btn di All book */
+.btn-plus {
+    @apply absolute z-10 bottom-6 right-6
+           w-10 h-10 flex items-center justify-center
+           rounded-full border border-white/20
+           bg-white/10 backdrop-blur-md text-white
+           hover:bg-white hover:text-black
+           opacity-0 translate-x-16
+           group-hover:opacity-100 group-hover:translate-x-0
+           transition-all duration-500 ease-out delay-100 shadow-xl;
+}
+
+.img-product {
+    @apply w-full h-full transition-all duration-700;
+}
+  /* btn (kotak biasa) */
+  .btn-primary {
+    @apply uppercase bg-transparent border py-2 px-8 text-xs hover:bg-[#696159] hover:border-[#696159] hover:text-white transition-transform;
+  }
+
+  /* Hover Main Navbar */
+   .underline-nav {
+    @apply absolute bottom-0 left-0 bg-white w-0 h-0.5 block transition-all duration-500 group-hover:w-full;
+    z-index: -1;
+  }
+
+  /* Kotak2 Bento */
+  .bento-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease-out;
+  }
+  .bento-reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Showchase section (img) */
+  .img-container {
+    @apply relative overflow-hidden rounded-[30px] border border-black/5 bg-slate-100;
+  }
+  .img-container img {
+    @apply w-full h-full object-cover transition-transform duration-700 ease-in-out;
+  }
+  .img-container:hover img {
+    @apply scale-110;
+  }
+
+  /* Testimoni Section (bubble chat) */
+  .custom-bubble {
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    @apply flex flex-col p-8 min-h-25 transition-transform duration-300;
+  }
+  .custom-bubble:hover {
+    @apply -translate-y-1;
+  }
+   /* Testimoni Section (profile chat) */
+  .profile-img-container {
+    @apply w-14 h-14 rounded-full overflow-hidden shrink-0 shadow-lg border-2 border-black;
+  }
+
+
+  /* Tambahn buat responsive desaign bagian Sider Nav */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #navbar-container {
+    user-select: none;
+  }
+}

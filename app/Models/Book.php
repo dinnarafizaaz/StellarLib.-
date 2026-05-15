@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Book extends Model
 {
     protected $table = 'books';
-    
+
     protected $fillable = [
         'category_id',
         'title',
@@ -18,4 +18,10 @@ class Book extends Model
         'cover',
         'description',
     ];
+
+    //foreign key
+    public function category()
+    {
+        return $this->belongsTo(Categories::class);
+    }
 }

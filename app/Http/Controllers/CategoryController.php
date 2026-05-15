@@ -30,10 +30,11 @@ class CategoryController extends Controller
             'slug'  => Str::slug($request->name)
         ]);
         return back()->with('success', 'Kategori berhasil ditambahkan');
+
     }
 
     // update data
-    public function update(Request $request, $id) {
+    public function update(Request $request, string $id) {
         // validasi apakah datanya benar dan sesuai harapan
         $request->validate([
             'name'  => 'required|string|max:225'
@@ -52,7 +53,7 @@ class CategoryController extends Controller
     }
 
     // Hapus kategori
-    public function destroy($id) {
+    public function destroy( string $id) {
         // cek data
         $category = Categories::findOrFail($id);
         // menghapus data

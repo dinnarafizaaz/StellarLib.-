@@ -8,7 +8,11 @@
     {{-- goggle font --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
 
     <!-- Styles / Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -16,8 +20,9 @@
 
 <body class="bg-[#F0F2F8] overflow-x-hidden">
     <!-- Mobile overlay -->
-    <div id="overlay" onclick="toggleSidebar()" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-35 md:hidden"></div>
-    
+    <div id="overlay" onclick="toggleSidebar()"
+        class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-35 md:hidden"></div>
+
     {{-- sidebar --}}
     @include('custome-components.sidebar')
 
